@@ -563,7 +563,8 @@ final class PerformancePage {
                 performanceItem.placeScaleLabels(n4,centerRow,size);
             }
             int readoutOffset=n==8?60:0; // Keep full-height digits clear of the G-meter centre cross.
-            TextArea valueText=PerformancePage.text("DialTile_Value","--",n4+size/2-150,centerRow+DialLayout.VALUE_DY+readoutOffset,300,74,factoryTextStyles.value);valueText.set_alignmentHorizontal(1);arrayList.add(valueText);
+            TextArea valueText=PerformancePage.text("DialTile_Value","--",n4+size/2-150,centerRow+DialLayout.VALUE_DY+readoutOffset,300,74,factoryTextStyles.value);valueText.set_alignmentHorizontal(1);
+            sizeText(valueText,DialLayout.VALUE_SIZE);valueText.set_alignmentVertical(1);valueText.set_baselineOffset(0);arrayList.add(valueText);
             TextArea unitText=PerformancePage.text("DialTile_Unit","",n4+size/2-100,centerRow+DialLayout.UNIT_DY+readoutOffset,200,50,factoryTextStyles.unit);unitText.set_alignmentHorizontal(1);arrayList.add(unitText);
             if(n==1||n>=7){performanceItem.donorValue=valueText;performanceItem.donorUnit=unitText;}else{performanceItem.voltage=valueText;performanceItem.voltageUnit=unitText;}
             String iconUri=TileIcons.dialUri(gauge);
