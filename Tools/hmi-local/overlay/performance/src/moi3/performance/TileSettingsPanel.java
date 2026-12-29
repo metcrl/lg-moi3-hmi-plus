@@ -51,6 +51,7 @@ final class TileSettingsPanel {
         return ClusterMapSettings.enabled(kind);
     }
     private static int subjectPage(int kind) {
+        if(TilePageVisibility.group(kind))return TilePageVisibility.groupPage(kind);
         for(int i=0;i<TILE_SUBJECTS.length;i++)if(TILE_SUBJECTS[i]==kind)return FIRST_TILE_SUBPAGE+i;
         return -1;
     }
@@ -59,6 +60,7 @@ final class TileSettingsPanel {
         if(page==ClusterSettingsNavigation.AA_PAGE)return label(ClusterMapSettings.AA_SETTINGS);
         if(page==ClusterSettingsNavigation.CARPLAY_PAGE)return label(CarplaySettings.PAGE);
         if(page==ClusterSettingsNavigation.CARPLAY_SAFE_AREA_PAGE)return label(CarplaySettings.SAFE_AREA);
+        if(TilePageVisibility.ownsPage(page))return label(TilePageVisibility.groupKind(page));
         return tileSubpage(page)?label(TILE_SUBJECTS[page-FIRST_TILE_SUBPAGE]):HmiPlusSettings.title(page);
     }
     private static boolean readOnly(int kind){return VehicleSettings.information(kind)||HmiPlusSettings.creditInformation(kind)||ToolboxSettings.information(kind);}
@@ -296,6 +298,7 @@ final class TileSettingsPanel {
         if(CarplaySettings.owns(kind))return CarplaySettings.shortLabel(kind);
         if(ClusterMapSettings.owns(kind))return ClusterMapSettings.shortLabel(kind);
         if(TilePageVisibility.owns(kind))return TilePageVisibility.label(kind);
+        if(TilePageVisibility.group(kind))return TilePageVisibility.groupLabel(kind);
         switch(kind){
             case PICTURE:return TileText.text("tile.group.PictureFrame");
             case PHOTO_TIMER:return TileText.text("tiles.picture.duration");
@@ -413,6 +416,7 @@ final class TileSettingsPanel {
             if(signalTest!=null&&signalTest.visible())closeSignalTest();
             else if(page==ClusterSettingsNavigation.CARPLAY_SAFE_AREA_PAGE)showPage(ClusterSettingsNavigation.CARPLAY_PAGE);
             else if(page==ClusterSettingsNavigation.AA_PAGE||page==ClusterSettingsNavigation.CARPLAY_PAGE)showPage(ClusterSettingsNavigation.CLUSTER);
+            else if(TilePageVisibility.ownsPage(page))showPage(subjectPage(TilePageVisibility.HEADING));
             else if(tileSubpage(page))showPage(ClusterSettingsNavigation.TILES);
             else if(HmiPlusSettings.customizationChild(page))showPage(ClusterSettingsNavigation.CUSTOMIZATION);
             else if(page!=ClusterSettingsNavigation.EXPERT)showPage(ClusterSettingsNavigation.HOME);
@@ -456,12 +460,13 @@ final class TileSettingsPanel {
                 if(CarplaySettings.ownsInset(kind))return page==ClusterSettingsNavigation.CARPLAY_SAFE_AREA_PAGE;
                 return page==ClusterSettingsNavigation.CARPLAY_PAGE;
             }
+            if(TilePageVisibility.group(kind))return page==subjectPage(TilePageVisibility.HEADING);
             if(subjectPage(kind)>=0||kind==RESET_TILES)return page==ClusterSettingsNavigation.TILES;
             if(kind==PHOTO_TIMER)return page==subjectPage(PICTURE);
             if(kind>=SCOPE_FIRST&&kind<=SCOPE_WINDOW)return page==subjectPage(SCOPE);
             if(kind==SHIFT_SPEED||ShiftRpmSettings.owns(kind))return page==subjectPage(ShiftRpmSettings.HEADING);
             if(kind==LAUNCH_SPEED)return page==subjectPage(LAUNCH);
-            if(TilePageVisibility.owns(kind))return page==subjectPage(TilePageVisibility.HEADING);
+            if(TilePageVisibility.owns(kind))return page==TilePageVisibility.settingsPage(kind,subjectPage(TilePageVisibility.HEADING));
             if(HmiPlusSettings.owns(kind)){
                 return page==HmiPlusSettings.parent(kind);
             }

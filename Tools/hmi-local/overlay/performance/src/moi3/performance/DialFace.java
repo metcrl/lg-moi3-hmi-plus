@@ -2,19 +2,19 @@ package moi3.performance;
 
 /** Dial-face choices in selector order. IDs are persisted independently of the order. */
 enum DialFace {
+    BLANK("blank", "Blank"),
+    SEAT("seat", "Seat"),
+    CUPRA("cupra", "Cupra"),
     AUDI("audi", "Audi"),
     AUDI_4("audi-4", "Audi chrome", true),
     AUDI_INSET("audi-inset", "Audi dual ring", true),
     BLACK_TINT("black-tint", "Black tint", 0xA0000000),
-    BLANK("blank", "Blank"),
     CLASSIC("classic", "Classic"),
-    CUPRA("cupra", "Cupra"),
     DARK_GLOSSY("dark-glossy", "Dark glossy"),
     MIB2P("mib2p", "Graphite"),
     MINIMAL("minimal", "Minimal"),
     MINIMAL_INSET("minimal-inset", "Minimal dual ring", true),
     MONITOR_GRAY("monitor-gray", "Monitor gray", 0xFF2B2F35),
-    SEAT("seat", "Seat"),
     SKODA("skoda", "Skoda"),
     SKODA_WITHOUT_GLOSS("skoda-without-gloss", "Skoda matte"),
     SKODA_ONE("skoda-one", "Smoked glass"),
