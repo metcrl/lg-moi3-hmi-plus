@@ -167,7 +167,7 @@ final class ThemeRing {
                 faceClock(scene, data, palette, cx, cy, k);
                 break;
             case ThemeData.SHIFT:
-                faceShift(scene, data, palette, cx, cy, k);
+                faceShift(scene, data, palette, face.insetRim, cx, cy, k);
                 break;
             default:
                 throw new IllegalArgumentException("Unsupported Ring instrument face layout " + data.layout);
@@ -222,23 +222,30 @@ final class ThemeRing {
         if (has) scene.text(data.clockSeconds, cx, cy + 67f * k, 26f * k, ThemeScene.CENTER, FACE_UNIT);
     }
 
-    private static void faceShift(ThemeScene scene, ThemeData data, ThemePalette palette, float cx, float cy, float k) {
+    private static void faceShift(ThemeScene scene, ThemeData data, ThemePalette palette, boolean inset, float cx, float cy, float k) {
         ThemeData.Cell cell = data.cell(0);
         float outer = FACE_OUTER * k, w = FACE_WIDTH * k, r = outer - w / 2f, inner = outer - w;
         int warning = data.stage == 2 ? ThemePalette.HOT : data.stage == 1 ? ThemePalette.WARN : 0;
         cell.color = warning;
         ThemeKit.ring(scene, cell, palette, cx, cy, r, w, false);
         scene.arc(cx, cy, outer + 4f * k, outer + 9f * k, ThemeKit.ringAngle((float) data.redline), ThemeKit.ringAngle(1f), ThemePalette.HOT);
-        for (int i = 0; i <= 8; i++) {
+        boolean scale = data.showScale && !cell.minText.isEmpty();
+        // The scale numbers take the place of the first and last tick.
+        for (int i = scale ? 1 : 0; i <= (scale ? 7 : 8); i++) {
             scene.radial(cx, cy, ThemeKit.ringAngle(i / 8f), outer + 13f * k, outer + 21f * k, 2.5f * k, ThemePalette.FAINT);
         }
-        float unit = 24f * k;
-        scene.numberUnit(data.speedText, data.speedUnit, cx, cy + 20f * k,
-            faceFigure(data.speedText, data.speedUnit, unit, 85f * k, inner, k), unit, ThemeScene.CENTER, ThemePalette.TEXT, FACE_UNIT);
-        scene.text(data.cue, cx, cy - 54f * k, faceFit(data.cue, 30f * k, 136f * k, k), ThemeScene.CENTER, ThemePalette.HOT);
-        scene.numberUnit(cell.text, cell.unit, cx, cy + 61f * k, 32f * k, 24f * k,
-            ThemeScene.CENTER, warning != 0 ? warning : FACE_UNIT, FACE_UNIT);
-        if (data.showScale && !cell.minText.isEmpty()) {
+        float cueWidth = inset ? chord(FACE_INSET * k, 76f * k) - 12f * k : 136f * k;
+        scene.text(data.cue, cx, cy - 54f * k, faceFit(data.cue, 30f * k, cueWidth, k), ThemeScene.CENTER, ThemePalette.HOT);
+        if (inset) {
+            insetReading(scene, data.speedText, data.speedUnit, cell.unit.isEmpty() ? cell.text : cell.text + " " + cell.unit, warning != 0 ? warning : FACE_UNIT, cx, cy, k);
+        } else {
+            float unit = 24f * k;
+            scene.numberUnit(data.speedText, data.speedUnit, cx, cy + 20f * k,
+                faceFigure(data.speedText, data.speedUnit, unit, 85f * k, inner, k), unit, ThemeScene.CENTER, ThemePalette.TEXT, FACE_UNIT);
+            scene.numberUnit(cell.text, cell.unit, cx, cy + 61f * k, 32f * k, 24f * k,
+                ThemeScene.CENTER, warning != 0 ? warning : FACE_UNIT, FACE_UNIT);
+        }
+        if (scale) {
             scene.text(cell.minText, cx - 96f * k, cy + 116f * k, 24f * k, ThemeScene.CENTER, FACE_UNIT);
             scene.text(cell.maxText, cx + 96f * k, cy + 116f * k, 24f * k, ThemeScene.CENTER, FACE_UNIT);
         }
