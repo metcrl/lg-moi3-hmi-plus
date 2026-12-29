@@ -43,6 +43,8 @@ final class PerformanceScreen extends Container {
             closeCaption=text("Close",PerformanceMonitor.text("close"),width-170,20,150,48,24);
             children.add(closeCaption);
         }
+        // Read on opening: the pointer colour is changed on another screen.
+        int accent=moi3.datamonitor.MonitorAccent.color();
         for(int c=0;c<3;c++){
             int size=Math.min(340,columnWidth-40),x=30+c*columnWidth+(columnWidth-size)/2;
             for(int k=0;k<5;k++){
@@ -53,8 +55,8 @@ final class PerformanceScreen extends Container {
                 params.value=0;params.valueAngle=0;params.valuesPerRound=360;params.scaleParams=new int[]{225,495};params.scaleValues=new int[]{0,1000};
                 params.scaleStrokeAngles=new int[0];params.scaleStrokeTypes=new int[0];params.scaleStrokeColors=new Color[]{Color.WHITE,Color.ORANGE};
                 params.scaleStrokeImages=new Image[]{new Image(),new Image(),new Image()};params.warningZoneAngles=new int[0];
-                params.pointerColors=new Color[]{Color.ORANGE,Color.ORANGE,Color.ORANGE,Color.ORANGE};
-                params.pointerImages=k==1?new Image[]{DialImages.image(1725),DialImages.image(1726),DialImages.image(1727),DialImages.image(1728)}:new Image[]{DialImages.image(1724),new Image()};
+                params.pointerColors=new Color[]{Color.WHITE,Color.WHITE,Color.WHITE,Color.WHITE};
+                params.pointerImages=k==1?new Image[]{DialImages.image(1725,accent),DialImages.image(1726,accent),DialImages.image(1727,accent),DialImages.image(1728,accent)}:new Image[]{DialImages.image(1724,accent),new Image()};
                 params.pointerIdx=k==1?0:1;params.haloAlphas=new int[]{255,235,215,195,175,155,135,115,95,75,55,35,15,0};
                 Instruments dial=new Instruments();dial.init(params,"PerformanceMonitor_Dial_"+c+"_"+k,0);
                 dial.setUI(k==1?new InstrumentsGMeterUI():new InstrumentsPointerUI());dial.set_visible(false);dials[c][k]=dial;children.add(dial);

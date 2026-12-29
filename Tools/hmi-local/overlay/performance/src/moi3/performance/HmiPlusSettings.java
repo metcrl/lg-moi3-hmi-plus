@@ -12,6 +12,11 @@ public final class HmiPlusSettings {
     private HmiPlusSettings(){}
     // Optional modules use this marker to keep their authored preferences in the hub.
     public static boolean consolidated(){return true;}
+    /** Pointer colour for the full-screen monitors: their original orange until a colour is selected. */
+    public static int accentColor(){
+        int selected=TileThemeSettings.selectedNeedle();
+        return selected==0?TileThemeSettings.NEEDLE_COLORS[0]:DialStyles.indicatorColor(selected);
+    }
     static boolean owns(int kind){return kind>=DISPLAY&&kind<=NATIVE_NAVIGATION||kind>=CREDITS&&kind<=SOUNDS;}
     static boolean creditInformation(int kind){return kind>=CREDIT_DEVELOPER&&kind<=CREDIT_LONSDALEITE;}
     static boolean creditNote(int kind){return kind>=CREDIT_DISTRIBUTION&&kind<=CREDIT_COPYRIGHT||kind==CREDIT_PURCHASE_WARNING;}
