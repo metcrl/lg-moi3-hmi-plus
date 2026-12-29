@@ -30,7 +30,7 @@ final class SignalScopePage {
     static final String DEFAULT_FIRST = SignalScopeReadings.DEFAULT_FIRST;
     static final String DEFAULT_SECOND = SignalScopeReadings.DEFAULT_SECOND;
     private static final String UNAVAILABLE = "--";
-    private static final int LEGEND_FONT_SIZE = 24;
+    private static final int SMALL_FONT_SIZE = 24;
     private static final int MIN_LEGEND_FONT_SIZE = 12;
 
     private final StaticImage canvas;
@@ -74,16 +74,16 @@ final class SignalScopePage {
         for (int channel = 0; channel < names.length; channel++) {
             int y = legendTop + channel * 36;
             names[channel] = label(widgets, "Name_" + channel, "", left + 31, y, plotWidth - valueWidth - 35,
-                LEGEND_FONT_SIZE, 0, labelStyle);
+                SMALL_FONT_SIZE, 0, labelStyle);
             values[channel] = label(widgets, "Value_" + channel, UNAVAILABLE, left + plotWidth - valueWidth, y,
-                valueWidth, LEGEND_FONT_SIZE, 2, valueStyle);
+                valueWidth, SMALL_FONT_SIZE, 2, valueStyle);
             names[channel].set_lineBreakMode(TextAreaModel.LINEBREAKMODE_NONE);
             values[channel].set_lineBreakMode(TextAreaModel.LINEBREAKMODE_NONE);
         }
         int timeWidth = plotWidth / 3;
         for (int index = 0; index < time.length; index++) {
             time[index] = label(widgets, "Time_" + index, "", left + index * timeWidth, plotTop + plotHeight + 4,
-                index == 2 ? plotWidth - index * timeWidth : timeWidth, 22, index, labelStyle);
+                index == 2 ? plotWidth - index * timeWidth : timeWidth, SMALL_FONT_SIZE, index, labelStyle);
         }
     }
 
@@ -105,10 +105,10 @@ final class SignalScopePage {
         if (text.equals(widget.get_text())) return;
         Insets padding = widget.get_padding();
         int width = widget.get_width() - (padding == null ? 0 : padding.left + padding.right);
-        float nominalWidth = ThemeScene.width(text, LEGEND_FONT_SIZE);
+        float nominalWidth = ThemeScene.width(text, SMALL_FONT_SIZE);
         int size = nominalWidth > width
-            ? Math.max(MIN_LEGEND_FONT_SIZE, (int) (LEGEND_FONT_SIZE * width / nominalWidth))
-            : LEGEND_FONT_SIZE;
+            ? Math.max(MIN_LEGEND_FONT_SIZE, (int) (SMALL_FONT_SIZE * width / nominalWidth))
+            : SMALL_FONT_SIZE;
         setLegendFontSize(widget, size);
         widget.set_text(text);
         // The native layout accounts for the active font and any glyph substitutions.

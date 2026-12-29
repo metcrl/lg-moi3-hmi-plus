@@ -49,16 +49,16 @@ final class VisualizerPage {
         canvas.setUI(face);
         widgets.add(canvas);
         if (spectrum) {
-            label(widgets, "Low", "60", x + frequencyX(width, height, 0), height - 27, 48, 23, scale);
-            label(widgets, "Mid", "1k", x + frequencyX(width, height, 6), height - 27, 48, 23, scale);
-            label(widgets, "High", "16k", x + frequencyX(width, height, 11), height - 27, 62, 23, scale);
+            label(widgets, "Low", "60", x + frequencyX(width, height, 0), height - 27, 48, 24, scale);
+            label(widgets, "Mid", "1k", x + frequencyX(width, height, 6), height - 27, 48, 24, scale);
+            label(widgets, "High", "16k", x + frequencyX(width, height, 11), height - 27, 62, 24, scale);
         } else {
             for (int side = 0; side < 2; side++) {
                 float top = dialTop(height, side, contentTop), radius = dialRadius(width, height);
                 for (int level : LEVELS) {
                     Point2f p = dialPoint(width, top, radius, level, 32);
                     label(widgets, "Scale_" + side + "_" + level,
-                          level == 0 ? "0" : "\u2212" + -level, x + Math.round(p.x), Math.round(p.y), 57, 23, scale);
+                          level == 0 ? "0" : "\u2212" + -level, x + Math.round(p.x), Math.round(p.y), 57, 24, scale);
                 }
                 label(widgets, "Channel_" + side, side == 0 ? "L" : "R",
                       x + center(width) - Math.round(radius * 0.65f) - 7, Math.round(top + 40), 48, 30, channel);

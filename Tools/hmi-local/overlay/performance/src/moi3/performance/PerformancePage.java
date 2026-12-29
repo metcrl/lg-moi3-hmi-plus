@@ -382,7 +382,7 @@ final class PerformancePage {
     private static TextArea shiftCaption(String name,String value,int center,int y,TextAreaModel style,boolean bold){
         TextArea caption=text(name,value,center-100,y,200,49,style);
         de.vw.mib.graphics.font.FontAttribs font=new de.vw.mib.graphics.font.FontAttribs(caption.get_font());
-        font.setSize(36);
+        font.setSize(34);
         if(bold)font.setStyle(font.getStyle()|de.vw.mib.graphics.font.Font.STYLE_BOLD);
         caption.set_font(font);
         caption.set_alignmentHorizontal(1);
@@ -623,7 +623,7 @@ final class PerformancePage {
             }
             int center=left+width/2;
             TextArea scaleUnit=text("Shift_RPM_Unit","rpm \u00d7 1000",left+width-180,top-12,180,44,factoryTextStyles.unit);
-            sizeText(scaleUnit,26);
+            sizeText(scaleUnit,24);
             scaleUnit.set_colorForeground(Color.WHITE);
             scaleUnit.set_alignmentHorizontal(2);
             arrayList.add(scaleUnit);
@@ -637,7 +637,7 @@ final class PerformancePage {
             performanceItem.donorValue.set_baselineOffset(0);
             arrayList.add(performanceItem.donorValue);
             performanceItem.donorUnit=text("Shift_Speed_Unit","km/h",center-100,top+267,200,50,factoryTextStyles.value);
-            sizeText(performanceItem.donorUnit,34);
+            sizeText(performanceItem.donorUnit,30);
             performanceItem.donorUnit.set_alignmentHorizontal(1);
             arrayList.add(performanceItem.donorUnit);
         } else if(levelLabels(n)!=null){
