@@ -12,6 +12,8 @@ public final class HmiPlusSettings {
     private HmiPlusSettings(){}
     // Optional modules use this marker to keep their authored preferences in the hub.
     public static boolean consolidated(){return true;}
+    /** Pointer colour of the tiles, also used by the full-screen monitors. */
+    public static int accentColor(){return ShiftLightTheme.accentColor();}
     static boolean owns(int kind){return kind>=DISPLAY&&kind<=NATIVE_NAVIGATION||kind>=CREDITS&&kind<=SOUNDS;}
     static boolean creditInformation(int kind){return kind>=CREDIT_DEVELOPER&&kind<=CREDIT_LONSDALEITE;}
     static boolean creditNote(int kind){return kind>=CREDIT_DISTRIBUTION&&kind<=CREDIT_COPYRIGHT||kind==CREDIT_PURCHASE_WARNING;}

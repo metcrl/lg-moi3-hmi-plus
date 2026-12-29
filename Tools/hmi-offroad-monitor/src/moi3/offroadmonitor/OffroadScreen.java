@@ -52,19 +52,20 @@ final class OffroadScreen extends Container {
             closeCaption=text("Close",OffroadMonitor.text("close"),width-170,20,150,48,24);
             children.add(closeCaption);
         }
+        // Read on opening: the pointer colour is changed on another screen.
+        int accent=moi3.datamonitor.MonitorAccent.color();
         for(int c=0;c<3;c++){
             int size=Math.min(340,columnWidth-40),x=30+c*columnWidth+(columnWidth-size)/2;
             for(int k=0;k<5;k++){
                 InstrumentsParams params=new InstrumentsParams();params.x=x;params.y=155;params.width=size;params.height=size;params.layoutable=false;
                 params.backgroundImage=DialImages.image(k==0?1746:k==1?1747:k==4?1749:1722);
-                params.backgroundColor=Color.WHITE;params.foregroundImage=k==4?new Image():k==0?DialImages.image(1724):k==1?DialImages.image(1750):new Image();params.foregroundColor=Color.WHITE;
+                params.backgroundColor=Color.WHITE;params.foregroundImage=k==4?new Image():k==0?DialImages.image(1724,accent):k==1?DialImages.image(1750,accent):new Image();params.foregroundColor=Color.WHITE;
                 params.mode=0;params.radiusDrawingArea=100;params.valueMin=0;params.valueMax=1000;
                 params.value=0;params.valueAngle=0;params.valuesPerRound=360;params.scaleParams=new int[]{225,495};params.scaleValues=new int[]{0,1000};
                 params.scaleStrokeAngles=new int[0];params.scaleStrokeTypes=new int[0];params.scaleStrokeColors=new Color[]{Color.WHITE,Color.ORANGE};
                 params.scaleStrokeImages=new Image[]{new Image(),new Image(),new Image()};params.warningZoneAngles=new int[0];
-                params.pointerColors=new Color[]{Color.ORANGE,Color.ORANGE,Color.ORANGE,Color.ORANGE};
-                params.pointerImages=new Image[]{DialImages.image(k==4?1748:k==0?1738:1724),new Image()};
-                if(k==0||k==4)params.pointerColors=new Color[]{Color.WHITE,Color.WHITE};
+                params.pointerColors=new Color[]{Color.WHITE,Color.WHITE,Color.WHITE,Color.WHITE};
+                params.pointerImages=new Image[]{k==0?DialImages.image(1738):DialImages.image(k==4?1748:1724,accent),new Image()};
                 if(k==4)params.scaleParams=new int[]{-54,54};
                 if(k==0)params.scaleParams=new int[]{0,360};
                 params.pointerIdx=1;params.haloAlphas=new int[]{255,235,215,195,175,155,135,115,95,75,55,35,15,0};
