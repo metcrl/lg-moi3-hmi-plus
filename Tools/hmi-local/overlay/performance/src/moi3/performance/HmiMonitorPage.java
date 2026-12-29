@@ -31,6 +31,8 @@ import moi3.i18n.HmiLanguage;
 final class HmiMonitorPage {
     private static final String[] METRICS = {"cpu", "memory", "storage", "heap"};
     private static final String UNAVAILABLE = "\u2014";
+    /** Keeps the values, rules and graph clear of the slanted right edge. */
+    private static final int VALUE_INSET = 30;
     private static final ScheduledThreadPoolExecutor WORKER = new ScheduledThreadPoolExecutor(1, work -> {
         Thread thread = new Thread(work, "moi3-hmi-monitor");
         thread.setDaemon(true);
@@ -88,31 +90,32 @@ final class HmiMonitorPage {
         int rowPitch = 48;
         int rowTop = height - 23 - rowPitch * (METRICS.length - 1);
         int plotTop = top + 150;
+        int plotWidth = panelWidth - VALUE_INSET;
 
         StaticImageParams params = new StaticImageParams();
         params.x = left;
         params.y = plotTop;
-        params.width = panelWidth;
+        params.width = plotWidth;
         params.height = height - plotTop - 20;
         params.layoutable = false;
         StaticImage chartWidget = new StaticImage();
         chartWidget.init(params, "HmiMonitor_Chart", 0);
-        Chart chart = new Chart(panelWidth, Math.max(12, rowTop - plotTop - 8), rowPitch);
+        Chart chart = new Chart(plotWidth, Math.max(12, rowTop - plotTop - 8), rowPitch);
         chartWidget.setUI(chart);
         widgets.add(chartWidget);
 
-        TextArea uptime = text(widgets, "UptimeValue", left, top - 4, panelWidth, 78, valueStyle, 52, 1);
+        TextArea uptime = text(widgets, "UptimeValue", left, top - 16, panelWidth, 66, valueStyle, 52, 1);
         uptime.set_lineBreakMode(TextAreaModel.LINEBREAKMODE_NONE);
         uptime.set_shorten(false);
-        TextArea uptimeLabel = text(widgets, "UptimeLabel", left, top + 74, panelWidth, 34, unitStyle, 28, 1);
+        TextArea uptimeLabel = text(widgets, "UptimeLabel", left, top + 46, panelWidth, 38, unitStyle, 30, 1);
         TextArea[] labels = new TextArea[METRICS.length];
         TextArea[] values = new TextArea[METRICS.length];
         int valueWidth = 94;
-        int valueLeft = right - 30 - valueWidth;
+        int valueLeft = right - VALUE_INSET - valueWidth;
         for (int i = 0; i < METRICS.length; i++) {
             int y = i == 0 ? top + 103 : rowTop + rowPitch * (i - 1);
             labels[i] = text(widgets, METRICS[i] + "Label", left, y, valueLeft - left - 9, 44, unitStyle, 30, 0);
-            values[i] = text(widgets, METRICS[i] + "Value", valueLeft, y, valueWidth, 44, valueStyle, 31, 2);
+            values[i] = text(widgets, METRICS[i] + "Value", valueLeft, y, valueWidth, 44, valueStyle, 30, 2);
         }
         return new Face(uptime, uptimeLabel, labels, values, chartWidget, chart);
     }
