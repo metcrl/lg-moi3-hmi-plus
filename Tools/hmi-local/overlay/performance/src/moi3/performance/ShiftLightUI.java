@@ -13,8 +13,8 @@ final class ShiftLightUI extends AbstractWidgetUI {
     private static final int SEGMENTS=32;
     private static final int REDLINE_SEGMENT=VehicleReadings.RPM_REDLINE*SEGMENTS/VehicleReadings.RPM_MAX;
     private static final int CHARCOAL=0xFF353B43;
-    private static final int IVORY=0xFFFFFBEA;
-    private static final int REDLINE=0xFFFF443A;
+    private static final int WARNING_FILL=ThemePalette.TEXT;
+    private static final int REDLINE=ThemePalette.HOT;
     private static final int WARNING_REDLINE=0xFFFFBBAD;
     private static final float INSET=14f,GAP=2.3f;
     // The factory tile moves left 105px from the top to the bottom of its 500px edge.
@@ -48,7 +48,7 @@ final class ShiftLightUI extends AbstractWidgetUI {
     }
 
     boolean update(double rpm,boolean warning,int accent){
-        return update(filledSegments(rpm),warning,warning?IVORY:accent);
+        return update(filledSegments(rpm),warning,warning?WARNING_FILL:accent);
     }
 
     static int filledFraction(double fraction){

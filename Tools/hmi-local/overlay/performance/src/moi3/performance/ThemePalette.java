@@ -14,17 +14,17 @@ package moi3.performance;
  * </ul>
  */
 final class ThemePalette {
-    static final int TEXT = 0xFFECEBE6;
+    static final int TEXT = 0xFFFFFFFF;
     /** Neutral fill and mark colour (zero marks, hour ticks, the moderate consumption band without an accent). Not for text: see {@link #CAPTION}. */
-    static final int DIM = 0xFF8D8D96;
-    static final int FAINT = 0xFF8A8A94;
-    /** Secondary text (labels, units, captions, axis ends): at least 7:1 on the tile, still clearly below {@link #TEXT}. */
-    static final int CAPTION = 0xFFB8B8C2;
+    static final int DIM = 0xFF8C8C8C;
+    static final int FAINT = DIM;
+    /** Secondary text (labels, units, captions, axis ends) in the grey of the factory unit text: at least 7:1 on the tile, still clearly below {@link #TEXT}. */
+    static final int CAPTION = 0xFFB2B2B2;
     /** The same text of a gauge without a reading: one step dimmer, still at least 7:1 on the tile. */
-    static final int CAPTION_NO_DATA = 0xFFA8A8B2;
+    static final int CAPTION_NO_DATA = 0xFFA6A6A6;
     static final int TRACK = 0xFF30303A;
     static final int WARN = 0xFFFFC23D;
-    static final int HOT = 0xFFFF4D3D;
+    static final int HOT = 0xFFFF332A;
     static final int COOL = 0xFF5AA9FF;
     static final int OK = 0xFF6FCF97;
     /** Role token resolved to opaque green in either state colour mode. */
@@ -67,7 +67,7 @@ final class ThemePalette {
         this.accentStates = accentStates;
         switch (pointer) {
             case 0xFFFF140A: accent = 0xFFE5392F; light = 0xFFFF8F82; mid = 0xFF94241D; dark = 0xFF35120F; break;
-            case 0xFFF76120: accent = 0xFFF26A1B; light = 0xFFFFB27A; mid = 0xFF9A4412; dark = 0xFF361A08; break;
+            case 0xFFF76120: accent = 0xFFF76120; light = 0xFFFFB27A; mid = 0xFF9A4412; dark = 0xFF361A08; break;
             case 0xFFFFFFFF: accent = 0xFFE9E8E3; light = 0xFFFFFFFF; mid = 0xFF8F8F8C; dark = 0xFF2B2B2D; break;
             case 0xFF2E8BFF: accent = 0xFF3F8CFF; light = 0xFF9CC8FF; mid = 0xFF2A5FB3; dark = 0xFF11203A; break;
             case 0xFFB87333: accent = 0xFFCF7A3B; light = 0xFFF6BD8A; mid = 0xFF8D5226; dark = 0xFF2E1C10; break;

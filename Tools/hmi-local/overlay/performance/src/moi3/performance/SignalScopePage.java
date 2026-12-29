@@ -185,8 +185,6 @@ final class SignalScopePage {
     }
 
     private final class Chart extends AbstractWidgetUI {
-        private static final int GRID = 0xFF8994A0;
-        private static final int SECONDARY = 0xFFF3F4F6;
         private final int left, legendTop, top, width, height;
         private RectangleDrawable rectangle;
         private PolyLineDrawable stroke;
@@ -211,7 +209,7 @@ final class SignalScopePage {
                 if (rectangle == null) rectangle = graphics.getDrawableManager().createRectangleDrawable();
                 if (stroke == null) stroke = graphics.getDrawableManager().createPolyLineDrawable();
                 rect(left, legendTop + 16, 23, 3, accent, alpha);
-                rect(left, legendTop + 52, 23, 3, look == 0 ? SECONDARY : ThemePalette.TEXT, alpha);
+                rect(left, legendTop + 52, 23, 3, ThemePalette.TEXT, alpha);
                 grid(alpha, look);
                 if (window > 0) {
                     if (xs == null) {
@@ -219,7 +217,7 @@ final class SignalScopePage {
                         ys = new float[SignalScopeHistory.CAPACITY];
                     }
                     trace(0, now, window, accent, alpha, look);
-                    trace(1, now, window, look == 0 ? SECONDARY : ThemePalette.TEXT, alpha, look);
+                    trace(1, now, window, ThemePalette.TEXT, alpha, look);
                 }
             } catch (DrawableException failure) {
                 logDrawableError(failure);
@@ -234,7 +232,7 @@ final class SignalScopePage {
          * vertical divisions and draws the horizontal ones as brighter rules.
          */
         private void grid(float alpha, int look) throws DrawableException {
-            int color = look == 0 ? GRID : ThemePalette.FAINT;
+            int color = ThemePalette.FAINT;
             for (int division = 0; division <= 8; division++) {
                 int x = left + division * width / 8;
                 boolean major = division % 4 == 0;

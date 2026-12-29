@@ -616,7 +616,7 @@ final class PerformancePage {
                 tick.set_alignmentVertical(1);
                 tick.set_baselineOffset(0);
                 if(rpm>=VehicleReadings.RPM_REDLINE){
-                    tick.set_colorForeground(Color.RED);
+                    tick.set_colorForeground(PerformanceItem.REDLINE);
                     performanceItem.shiftRedLabels.add(tick);
                 }
                 arrayList.add(tick);
@@ -974,7 +974,7 @@ final class PerformancePage {
         TextArea shiftPrompt,shiftUnavailable;
         List<TextArea> shiftRedLabels;
         int shiftPosition;
-        static final Color ON_WARNING_REDLINE=new Color(0xFFFFD1C2);
+        static final Color REDLINE=new Color(ThemePalette.HOT),ON_WARNING_REDLINE=new Color(0xFFFFD1C2);
         StaticImageModel backgroundModel;StaticImage backgroundWidget;
         TextArea[] labels;
         TextArea[] units;
@@ -1227,7 +1227,7 @@ final class PerformancePage {
             if(next!=shiftStage){
                 shiftStage=next;
                 shiftPrompt.set_visible(red);
-                for(TextArea label:shiftRedLabels)label.set_colorForeground(warning?ON_WARNING_REDLINE:Color.RED);
+                for(TextArea label:shiftRedLabels)label.set_colorForeground(warning?ON_WARNING_REDLINE:REDLINE);
             }
             int phase=red&&!shiftCue.redBright(now)?ShiftLightTheme.DIM_RED:next.ordinal();
             if(phase!=shiftBackgroundPhase){
