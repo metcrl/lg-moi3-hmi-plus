@@ -300,7 +300,7 @@ Scroll the selector to reach all options.
 
 ### Pointer colours
 
-**System settings → HMI+ → Display & tiles → Custom tile appearance → Pointer colour** offers **Orange, Red, White, Blue, Cupra, Ambient and Drive profile**. Red is the default. The accent also applies to the compass marker and north indication.
+**System settings → HMI+ → Display & tiles → Custom tile appearance → Pointer colour** offers **Orange, Red, White, Blue, Cupra, Ambient and Drive profile**. Orange, the factory interface accent, is the default. The accent also applies to the compass marker and north indication.
 
 **Ambient** follows the factory lighting colour, including named themes and custom colours. **Drive profile** follows the selected driving profile: Sport is orange, CUPRA/Race red, Individual purple, Comfort/Normal white, and Offroad/Allroad yellow.
 
