@@ -17,7 +17,7 @@ final class TileThemeSettings {
         0xFFFF140A,0xFFFFFFFF,0xFF2E8BFF,0xFFB87333};
     static final int AMBIENT_NEEDLE=6;
     static final int DRIVE_PROFILE_NEEDLE=7;
-    static final int DEFAULT_NEEDLE=2;
+    static final int DEFAULT_NEEDLE=1;
     static final String[] TICK_LABELS={"Standard","Fine","Minimal"};
     private static String dialId=DEFAULT_THEME;
     private static DialFace dialFace=DialFace.BLANK;
