@@ -382,7 +382,7 @@ final class PerformancePage {
     private static TextArea shiftCaption(String name,String value,int center,int y,TextAreaModel style,boolean bold){
         TextArea caption=text(name,value,center-100,y,200,49,style);
         de.vw.mib.graphics.font.FontAttribs font=new de.vw.mib.graphics.font.FontAttribs(caption.get_font());
-        font.setSize(36);
+        font.setSize(34);
         if(bold)font.setStyle(font.getStyle()|de.vw.mib.graphics.font.Font.STYLE_BOLD);
         caption.set_font(font);
         caption.set_alignmentHorizontal(1);
@@ -563,7 +563,8 @@ final class PerformancePage {
                 performanceItem.placeScaleLabels(n4,centerRow,size);
             }
             int readoutOffset=n==8?60:0; // Keep full-height digits clear of the G-meter centre cross.
-            TextArea valueText=PerformancePage.text("DialTile_Value","--",n4+size/2-150,centerRow+DialLayout.VALUE_DY+readoutOffset,300,74,factoryTextStyles.value);valueText.set_alignmentHorizontal(1);arrayList.add(valueText);
+            TextArea valueText=PerformancePage.text("DialTile_Value","--",n4+size/2-150,centerRow+DialLayout.VALUE_DY+readoutOffset,300,74,factoryTextStyles.value);valueText.set_alignmentHorizontal(1);
+            sizeText(valueText,DialLayout.VALUE_SIZE);valueText.set_alignmentVertical(1);valueText.set_baselineOffset(0);arrayList.add(valueText);
             TextArea unitText=PerformancePage.text("DialTile_Unit","",n4+size/2-100,centerRow+DialLayout.UNIT_DY+readoutOffset,200,50,factoryTextStyles.unit);unitText.set_alignmentHorizontal(1);arrayList.add(unitText);
             if(n==1||n>=7){performanceItem.donorValue=valueText;performanceItem.donorUnit=unitText;}else{performanceItem.voltage=valueText;performanceItem.voltageUnit=unitText;}
             String iconUri=TileIcons.dialUri(gauge);
@@ -623,7 +624,7 @@ final class PerformancePage {
             }
             int center=left+width/2;
             TextArea scaleUnit=text("Shift_RPM_Unit","rpm \u00d7 1000",left+width-180,top-12,180,44,factoryTextStyles.unit);
-            sizeText(scaleUnit,26);
+            sizeText(scaleUnit,24);
             scaleUnit.set_colorForeground(Color.WHITE);
             scaleUnit.set_alignmentHorizontal(2);
             arrayList.add(scaleUnit);
@@ -637,7 +638,7 @@ final class PerformancePage {
             performanceItem.donorValue.set_baselineOffset(0);
             arrayList.add(performanceItem.donorValue);
             performanceItem.donorUnit=text("Shift_Speed_Unit","km/h",center-100,top+267,200,50,factoryTextStyles.value);
-            sizeText(performanceItem.donorUnit,34);
+            sizeText(performanceItem.donorUnit,30);
             performanceItem.donorUnit.set_alignmentHorizontal(1);
             arrayList.add(performanceItem.donorUnit);
         } else if(levelLabels(n)!=null){

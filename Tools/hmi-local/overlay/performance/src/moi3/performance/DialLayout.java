@@ -3,8 +3,10 @@ package moi3.performance;
 final class DialLayout {
     /** Free space kept below the dial inside the tile. */
     static final int BOTTOM_MARGIN=20;
-    /** Rows below the dial centre (value text top, unit top, icon top, status top). */
-    static final int VALUE_DY=0,UNIT_DY=60,ICON_DY=100,STATUS_DY=130;
+    /** Central reading: larger than the title, so it is read first. Five digits still fit inside a dual ring face. */
+    static final int VALUE_SIZE=54;
+    /** Rows below the dial centre (value box top, unit top, icon top, status top). The value is centred in its 74 px box. */
+    static final int VALUE_DY=-48,UNIT_DY=60,ICON_DY=100,STATUS_DY=130;
     /** Visible arc radius as a fraction of the dial size (measured on the 244 px OEM face and the 488 px HMI face). */
     static final double ARC_FRACTION=0.43;
     /** Numeric scale labels sit just inside the arc, as a fraction of the dial size. */
