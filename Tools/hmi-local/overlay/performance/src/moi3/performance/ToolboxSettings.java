@@ -39,7 +39,8 @@ final class ToolboxSettings {
     static boolean owns(int kind){return kind>=BASE&&kind<BASE+ACTIONS.length;}
     static boolean information(int kind){return kind>=BASE&&kind<=STATUS;}
     static String informationText(int kind){
-        return kind==STATUS?format("updates.status",value(kind)):label(kind)+": "+value(kind);
+        // The progress panel already shows the full message on top of this row.
+        return kind==STATUS?format("updates.status",progressVisible()?text("updates.helper.working"):value(kind)):label(kind)+": "+value(kind);
     }
     static int[] kinds(){start();return new int[]{400,401,402,403,404,405,406,407,408};}
     static String label(int kind){return text("updates.label."+(kind-BASE));}
