@@ -101,6 +101,14 @@ public final class OptionalThemeProof {
                 ThemeRing.buildInstrumentFace(scene,data,new ThemePalette(),face,cx,cy,size);
                 boolean shown=false;for(int i=0;i<scene.labelCount;i++)shown|=scene.labels[i].text.equals(main);
                 check(shown&&scene.finite()&&scene.within(width,500,0)&&scene.dropped==0,"instrument face "+layout+"/"+face+"/"+width);
+                if(layout==ThemeData.SHIFT&&face.insetRim)for(int i=0;i<scene.labelCount;i++){
+                    ThemeScene.Label label=scene.labels[i];
+                    if(label.text.equals("0")||label.text.equals("8"))continue;
+                    float textWidth=ThemeScene.width(label.text,label.size);
+                    float left=label.align==ThemeScene.LEFT?label.x:label.align==ThemeScene.RIGHT?label.x-textWidth:label.x-textWidth/2;
+                    for(float x:new float[]{left,left+textWidth})for(float y:new float[]{label.base-0.72f*label.size,label.base})
+                        check(Math.hypot(x-cx,y-cy)<=97f*size/362f,"shift text inside the inner circle: "+label.text);
+                }
                 if(layout==ThemeData.GMETER){
                     float minX=Float.POSITIVE_INFINITY,maxX=Float.NEGATIVE_INFINITY,minY=minX,maxY=maxX;
                     for(int layer=0;layer<scene.layers;layer++)if(scene.colors[layer]==0xFF686872){
