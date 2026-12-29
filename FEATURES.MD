@@ -58,7 +58,7 @@ Choose from **12 groups and 45 pages**. Home has three screens with three tile s
 
 1. Press and hold a Home tile, then choose a group from the picker.
 2. Swipe up or down on the tile to change its page. Swipe left or right to move between Home screens. HMI+ remembers the layout and selected pages across all four factory skins.
-3. Open **System settings → HMI+ → Display & tiles → Custom tile pages** to choose which pages appear. Hiding every page in a group removes that group from the picker.
+3. Open **System settings → HMI+ → Display & tiles → Custom tile pages** to choose which pages appear. Groups with several pages open their own list. Hiding every page in a group removes that group from the picker.
 
 **Torque**, **Power**, **Relative boost** and **Absolute boost** start hidden on a fresh installation. Updates keep your saved choices. If a reading stays at `--`, your car may not supply it.
 
