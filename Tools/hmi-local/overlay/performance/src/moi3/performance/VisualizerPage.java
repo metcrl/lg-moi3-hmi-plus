@@ -184,7 +184,7 @@ final class VisualizerPage {
                         int peak = (int)Math.ceil(peaks[band]);
                         if (peak > 0) {
                             int y = bottom - peak * pitch + 1;
-                            rect(Math.round(left + skew(y, height)), y, Math.round(widthPerBand - 5), 3, 0xFFF3F4F6, alpha);
+                            rect(Math.round(left + skew(y, height)), y, Math.round(widthPerBand - 5), 3, ThemePalette.TEXT, alpha);
                         }
                     }
                     if (used > 0) {
@@ -200,11 +200,11 @@ final class VisualizerPage {
 
         private void dial(int width, int height, int channel, double db, int accent, float alpha) throws DrawableException {
             float top = dialTop(height, channel, contentTop), radius = dialRadius(width, height);
-            arc(width, top, radius, -40, -4, 0xFFF3F4F6, alpha);
-            arc(width, top, radius, -4, 0, 0xFFFF332A, alpha);
+            arc(width, top, radius, -40, -4, ThemePalette.TEXT, alpha);
+            arc(width, top, radius, -4, 0, ThemePalette.HOT, alpha);
             for (int level = -40; level <= 0; level += 5) {
                 line(new Point2f[]{dialPoint(width, top, radius, level, 5),
-                    dialPoint(width, top, radius, level, level % 10 == 0 ? 16 : 12)}, 2, 0xFFF3F4F6, alpha);
+                    dialPoint(width, top, radius, level, level % 10 == 0 ? 16 : 12)}, 2, ThemePalette.TEXT, alpha);
             }
             if (!Double.isFinite(db)) return;
             db = Math.max(-40, Math.min(0, db));

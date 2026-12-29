@@ -11,7 +11,7 @@ import de.vw.mib.widgets.models.ViewModel;
 import de.vw.mib.widgets.models.WidgetModel;
 import de.vw.mib.widgets.ui.AbstractWidgetUI;
 
-/** Clock face using the selected custom dial's rim and tick style. */
+/** Clock face using the selected custom dial's rim and tick style: white hands, the second hand in the accent colour. */
 final class AnalogClockUI extends AbstractWidgetUI {
     private PolyLineDrawable stroke;
     private VectorInstrumentsUI.FillArcMesh fill,cap;
@@ -32,7 +32,7 @@ final class AnalogClockUI extends AbstractWidgetUI {
                 (float)(style==null?244:style.num("altitude","ring","design.size",244));
             float radius=(float)(style==null?105:style.num("altitude","ring","rim.1.radius",105))*scale;
             float rimWidth=(float)(style==null?2.4:style.num("altitude","ring","rim.1.width",2.4))*scale;
-            int rimColor=style==null?0xFFEEECE6:style.color("altitude","ring","rim.1.color",0xFFEEECE6);
+            int rimColor=style==null?ThemePalette.TEXT:style.color("altitude","ring","rim.1.color",ThemePalette.TEXT);
             if(selected.vectorFill()){
                 // The native ellipse adds shading. Use the same flat mesh as the other dials.
                 paintDisc(graphics,cx,cy,radius+rimWidth/2f,selected.fillColor,alpha,false);
@@ -49,15 +49,15 @@ final class AnalogClockUI extends AbstractWidgetUI {
                 float from=(float)(style==null?(major?85:92):style.num("altitude","ring",key+".from",major?85:92))*scale;
                 float to=(float)(style==null?101:style.num("altitude","ring",key+".to",101))*scale;
                 float width=(float)(style==null?(major?4.5:2.4):style.num("altitude","ring",key+".width",major?4.5:2.4))*scale;
-                int color=style==null?(major?0xFFF9F7F1:0xFF9EAAA9):style.color("altitude","ring",key+".color",major?0xFFF9F7F1:0xFF9EAAA9);
+                int color=style==null?(major?ThemePalette.TEXT:0xFF9EAAA9):style.color("altitude","ring",key+".color",major?ThemePalette.TEXT:0xFF9EAAA9);
                 if(width>0)line(new Point2f[]{point(cx,cy,from,angle),point(cx,cy,to,angle)},width,color,alpha);
             }
             if(second>=0){
                 float hour=AnalogClockHands.hourDegrees(second),minute=AnalogClockHands.minuteDegrees(second),seconds=AnalogClockHands.secondDegrees(second);
                 line(new Point2f[]{point(cx,cy,radius*.10f,hour+180f),point(cx,cy,radius*.56f,hour)},
-                     9f*scale,accent,alpha);
+                     9f*scale,ThemePalette.TEXT,alpha);
                 line(new Point2f[]{point(cx,cy,radius*.13f,minute+180f),point(cx,cy,radius*.80f,minute)},
-                     5f*scale,accent,alpha);
+                     5f*scale,ThemePalette.TEXT,alpha);
                 line(new Point2f[]{point(cx,cy,radius*.16f,seconds+180f),point(cx,cy,radius*.88f,seconds)},
                      2f*scale,accent,alpha);
                 paintDisc(graphics,cx,cy,Math.max(1f,4f*scale),accent,alpha,true);

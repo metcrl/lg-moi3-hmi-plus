@@ -197,7 +197,7 @@ Use **Speed** to match the instrument cluster or **Real vehicle speed** for the 
 
 ### Time
 
-The **Analog clock** displays the infotainment system’s local time with hour, minute and seconds hands. Its title can be hidden using **Hide tile titles**.
+The **Analog clock** displays the infotainment system’s local time with white hour and minute hands and a seconds hand in the pointer colour. Its title can be hidden using **Hide tile titles**.
 
 ![Clock faces: Cupra and Blank with titles hidden](images/clock.png)
 
