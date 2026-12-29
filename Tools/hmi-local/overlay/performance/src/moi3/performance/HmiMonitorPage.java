@@ -107,7 +107,7 @@ final class HmiMonitorPage {
         TextArea uptime = text(widgets, "UptimeValue", left, top - 16, panelWidth, 66, valueStyle, 52, 1);
         uptime.set_lineBreakMode(TextAreaModel.LINEBREAKMODE_NONE);
         uptime.set_shorten(false);
-        TextArea uptimeLabel = text(widgets, "UptimeLabel", left, top + 48, panelWidth, 34, unitStyle, 28, 1);
+        TextArea uptimeLabel = text(widgets, "UptimeLabel", left, top + 46, panelWidth, 38, unitStyle, 30, 1);
         TextArea[] labels = new TextArea[METRICS.length];
         TextArea[] values = new TextArea[METRICS.length];
         int valueWidth = 94;
@@ -115,7 +115,7 @@ final class HmiMonitorPage {
         for (int i = 0; i < METRICS.length; i++) {
             int y = i == 0 ? top + 103 : rowTop + rowPitch * (i - 1);
             labels[i] = text(widgets, METRICS[i] + "Label", left, y, valueLeft - left - 9, 44, unitStyle, 30, 0);
-            values[i] = text(widgets, METRICS[i] + "Value", valueLeft, y, valueWidth, 44, valueStyle, 31, 2);
+            values[i] = text(widgets, METRICS[i] + "Value", valueLeft, y, valueWidth, 44, valueStyle, 30, 2);
         }
         return new Face(uptime, uptimeLabel, labels, values, chartWidget, chart);
     }
