@@ -2,4 +2,4 @@
 dial icons (assets/dial-icons/<gauge>_icon.png, shared by every theme) are image files."""
 GAUGES = ('voltage', 'gearbox_temp', 'coolant_temp', 'oil_temp', 'boost', 'power', 'altitude', 'steering', 'compass', 'gmeter', 'soc', 'electric', 'yaw')
 LABELS = {'hmi': 'HMI+'}
-ICON_GAUGES = ('voltage', 'gearbox_temp', 'coolant_temp', 'oil_temp')
+ICON_GAUGES = ('voltage', 'gearbox_temp', 'coolant_temp', 'oil_temp', 'steering', 'wheel_angle', 'yaw')
