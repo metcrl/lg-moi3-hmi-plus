@@ -226,7 +226,7 @@ final class HmiMonitorPage {
             try {
                 if (stroke == null) stroke = graphics.getDrawableManager().createPolyLineDrawable();
                 if (divider == null) divider = graphics.getDrawableManager().createRectangleDrawable();
-                divider.setColor(new Color4f(0xFF77797B));
+                divider.setColor(new Color4f(ThemePalette.FAINT));
                 divider.setAlpha(alpha * 0.6f);
                 for (int row = 0; row < METRICS.length - 1; row++) {
                     divider.set(0, plotHeight + 4 + row * rowPitch, width, 1);

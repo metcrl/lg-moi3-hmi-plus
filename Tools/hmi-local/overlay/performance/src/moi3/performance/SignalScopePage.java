@@ -185,7 +185,6 @@ final class SignalScopePage {
     }
 
     private final class Chart extends AbstractWidgetUI {
-        private static final int GRID = 0xFF8994A0;
         private final int left, legendTop, top, width, height;
         private RectangleDrawable rectangle;
         private PolyLineDrawable stroke;
@@ -233,7 +232,7 @@ final class SignalScopePage {
          * vertical divisions and draws the horizontal ones as brighter rules.
          */
         private void grid(float alpha, int look) throws DrawableException {
-            int color = look == 0 ? GRID : ThemePalette.FAINT;
+            int color = ThemePalette.FAINT;
             for (int division = 0; division <= 8; division++) {
                 int x = left + division * width / 8;
                 boolean major = division % 4 == 0;

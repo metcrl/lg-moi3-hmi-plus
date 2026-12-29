@@ -16,12 +16,12 @@ package moi3.performance;
 final class ThemePalette {
     static final int TEXT = 0xFFFFFFFF;
     /** Neutral fill and mark colour (zero marks, hour ticks, the moderate consumption band without an accent). Not for text: see {@link #CAPTION}. */
-    static final int DIM = 0xFF8D8D96;
-    static final int FAINT = 0xFF8A8A94;
-    /** Secondary text (labels, units, captions, axis ends): at least 7:1 on the tile, still clearly below {@link #TEXT}. */
-    static final int CAPTION = 0xFFB8B8C2;
+    static final int DIM = 0xFF8C8C8C;
+    static final int FAINT = DIM;
+    /** Secondary text (labels, units, captions, axis ends) in the grey of the factory unit text: at least 7:1 on the tile, still clearly below {@link #TEXT}. */
+    static final int CAPTION = 0xFFB2B2B2;
     /** The same text of a gauge without a reading: one step dimmer, still at least 7:1 on the tile. */
-    static final int CAPTION_NO_DATA = 0xFFA8A8B2;
+    static final int CAPTION_NO_DATA = 0xFFA6A6A6;
     static final int TRACK = 0xFF30303A;
     static final int WARN = 0xFFFFC23D;
     static final int HOT = 0xFFFF332A;

@@ -49,7 +49,7 @@ final class AnalogClockUI extends AbstractWidgetUI {
                 float from=(float)(style==null?(major?85:92):style.num("altitude","ring",key+".from",major?85:92))*scale;
                 float to=(float)(style==null?101:style.num("altitude","ring",key+".to",101))*scale;
                 float width=(float)(style==null?(major?4.5:2.4):style.num("altitude","ring",key+".width",major?4.5:2.4))*scale;
-                int color=style==null?(major?ThemePalette.TEXT:0xFF9EAAA9):style.color("altitude","ring",key+".color",major?ThemePalette.TEXT:0xFF9EAAA9);
+                int color=style==null?(major?ThemePalette.TEXT:ThemePalette.FAINT):style.color("altitude","ring",key+".color",major?ThemePalette.TEXT:ThemePalette.FAINT);
                 if(width>0)line(new Point2f[]{point(cx,cy,from,angle),point(cx,cy,to,angle)},width,color,alpha);
             }
             if(second>=0){

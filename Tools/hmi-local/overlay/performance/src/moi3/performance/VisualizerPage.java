@@ -153,7 +153,7 @@ final class VisualizerPage {
                     int used = 0;
                     double dt = Math.max(0, (now - lastSpectrumFrame) / 1e9);
                     int axisLeft = Math.round(SPECTRUM_INSET + skew(bottom + 4, height));
-                    rect(axisLeft, bottom + 4, Math.round(widthPerBand * 12), 1, 0xFF77797B, alpha);
+                    rect(axisLeft, bottom + 4, Math.round(widthPerBand * 12), 1, ThemePalette.FAINT, alpha);
                     for (int band = 0; band < BAND_COUNT; band++) {
                         double percent = sweeping ? bandSweep(entranceAge, band) * 100
                             : samples == null ? 0 : (samples[band + 2] + 65) * 100 / 65;
