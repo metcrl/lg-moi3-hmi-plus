@@ -571,6 +571,8 @@ final class PerformancePage {
             de.vw.mib.widgets.params.DynamicImageParams icon=new de.vw.mib.widgets.params.DynamicImageParams();icon.x=n4+size/2-32;icon.y=centerRow+DialLayout.ICON_DY;icon.width=64;icon.height=64;icon.layoutable=false;
             icon.imageResource=iconUri==null?null:new org.dsi.ifc.global.ResourceLocator(0,iconUri);icon.prescaleResource=false;
             de.vw.mib.widgets.DynamicImage widget=new de.vw.mib.widgets.DynamicImage();widget.init(icon,"Performance_Dial_Icon",0);widget.setUI(new de.vw.mib.widgets.ui.DynamicImageUI());arrayList.add(widget);performanceItem.icon=widget;
+            TextArea noSignal=PerformancePage.text("Performance_Dial_NoSignal","",n4+size/2-120,centerRow+DialLayout.STATUS_DY,240,38,factoryTextStyles.unit);
+            sizeText(noSignal,24);noSignal.set_alignmentHorizontal(1);noSignal.set_visible(false);arrayList.add(noSignal);performanceItem.noSignal=noSignal;
         } else if(visualizer(n)){
             performanceItem.visualizerFace=VisualizerPage.add(arrayList,n==AUDIO_SPECTRUM,n2,n3,displayPosition,
                 performanceItem.title,factoryTextStyles.unit,factoryTextStyles.value);
@@ -1167,6 +1169,7 @@ final class PerformancePage {
 
         private String lastText;private int lastValue=Integer.MIN_VALUE,lastAngle,lastPointer=-1;
         private long lastVehicleReading=-1;
+        private TextArea noSignal;private long silentSince=-1;
         /** Update the visible readings only when the presentation changes. */
         void updateReadings() {
             if(TileTheme.fast(this))return;
@@ -1430,7 +1433,19 @@ final class PerformancePage {
             updateExtrema();
             if(dial!=null&&entrancePending){showDialData(false);return;}
             updateReadings();
+            updateNoSignal(System.nanoTime()/1000000);
             if(kind>=7&&kind<13)lastText=null;
+        }
+
+        /** A dial that still shows -- after the usual loading time says so, in place of its icon. */
+        private void updateNoSignal(long now){
+            if(noSignal==null)return;
+            if(readingReady(kind,values,LiveTileSource.dialFeed))silentSince=-1;
+            else if(silentSince<0)silentSince=now;
+            boolean silent=silentSince>=0&&now-silentSince>=TileStartup.WAIT_MS;
+            if(silent)noSignal.set_text(TileText.text("theme.noSignal"));
+            if(silent==noSignal.is_visible())return;
+            noSignal.set_visible(silent);icon.set_visible(!silent);
         }
 
         void updateExtrema(){
