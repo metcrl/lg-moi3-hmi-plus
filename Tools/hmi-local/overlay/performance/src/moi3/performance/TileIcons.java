@@ -8,15 +8,17 @@ import java.io.*;
 import java.lang.reflect.*;
 import java.nio.ByteBuffer;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 /** Handles module artwork and delegates factory images to the original provider. */
 final class TileIcons implements InvocationHandler {
+    private static final String BACKGROUND_PREFIX="moi3-tile-background:";
     private static final String DIAL_FACE_PREFIX="moi3-dial-face:";
     private static final String SHIFT_BACKGROUND_PREFIX="moi3-shift-background:";
     private static TileIcons installed;
     private final ImageSPI delegate;
-    private final Map<String,byte[]> pixels=new HashMap<String,byte[]>();
-    private final Map<String,int[]> sizes=new HashMap<String,int[]>();
+    private final Map<String,byte[]> pixels=new ConcurrentHashMap<String,byte[]>();
+    private final Map<String,int[]> sizes=new ConcurrentHashMap<String,int[]>();
     private final Set<ByteBuffer> owned=Collections.newSetFromMap(new IdentityHashMap<ByteBuffer,Boolean>());
     private DialFace cachedFace;
     private PngRgba cachedFaceImage;
@@ -54,14 +56,6 @@ final class TileIcons implements InvocationHandler {
                 PngRgba image=PngRgba.read(input);
                 if(image.width>256||image.height>256)throw new IOException("Invalid dial icon dimensions");
                 String uri="moi3-dial-icon:"+name;pixels.put(uri,image.pixels);sizes.put(uri,new int[]{image.width,image.height});
-            }
-        }
-        for(String name:new String[]{"black","carbon-fibre","cupra"})for(int shape=0;shape<4;shape++){
-            String key=name+"-"+shape;
-            try(InputStream input=TileIcons.class.getResourceAsStream("backgrounds/"+key+".png")){
-                if(input==null)throw new IOException("Missing authored background: "+key);
-                PngRgba image=PngRgba.read(input);
-                String uri="moi3-tile-background:"+key;pixels.put(uri,image.pixels);sizes.put(uri,new int[]{image.width,image.height});
             }
         }
     }
@@ -109,6 +103,15 @@ final class TileIcons implements InvocationHandler {
         if(uri("PictureFrame")==null)return null;
         return new Image(new ScaleImage(pictureUri,new Insets(),ScaleImage.SCALEMODE_INTERPOLATE));
     }
+    /** Decoded on first use: each background keeps about 1.3 MB, and factory backgrounds need none of them. */
+    private synchronized void loadBackground(String uri)throws IOException{
+        if(pixels.containsKey(uri))return;
+        try(InputStream input=TileIcons.class.getResourceAsStream("backgrounds/"+uri.substring(BACKGROUND_PREFIX.length())+".png")){
+            if(input==null)return;
+            PngRgba image=PngRgba.read(input);
+            sizes.put(uri,new int[]{image.width,image.height});pixels.put(uri,image.pixels);
+        }
+    }
     private synchronized NativeImage loadDialFace(DialFace face)throws IOException{
         if(face!=cachedFace){
             try(InputStream input=TileIcons.class.getResourceAsStream("dial-faces/"+face.id+".png")){
@@ -123,13 +126,16 @@ final class TileIcons implements InvocationHandler {
         String operation=method.getName();
         // StaticImage's normal skin loader passes (skinId, filename), rather than a URI in argument 0.
         if("loadImageFromSkin".equals(operation)&&args!=null&&args.length==2&&args[1] instanceof String){
-            String key=(String)args[1];byte[] data=pixels.get(key);
-            if(key.startsWith("moi3-tile-background:")&&data!=null)return nativeImage(data,sizes.get(key));
+            String key=(String)args[1];
+            if(key.startsWith(BACKGROUND_PREFIX)){
+                loadBackground(key);byte[] data=pixels.get(key);
+                if(data!=null)return nativeImage(data,sizes.get(key));
+            }
             if(key.startsWith(PictureFramePage.IMAGE_PREFIX))return photoImage(key,operation);
             if(key.startsWith(SHIFT_BACKGROUND_PREFIX)) {
                 String value=key.substring(SHIFT_BACKGROUND_PREFIX.length());
                 if(value.matches("[1-3]-[0-3]")) {
-                    String silhouette="moi3-tile-background:black-"+value.charAt(2);
+                    String silhouette=BACKGROUND_PREFIX+"black-"+value.charAt(2);loadBackground(silhouette);
                     int[] size=sizes.get(silhouette);
                     ByteBuffer color=ShiftLightTheme.warningPixels(pixels.get(silhouette),value.charAt(0)-'0');
                     return nativeImage(color,size[0],size[1]);
@@ -145,6 +151,7 @@ final class TileIcons implements InvocationHandler {
             if(uri==null)try{return method.invoke(delegate,args);}catch(InvocationTargetException error){throw error.getCause();}int query=uri.indexOf('?');
             String key=query<0?uri:uri.substring(0,query);
             if(key.startsWith(PictureFramePage.IMAGE_PREFIX))return photoImage(key,operation);
+            if(key.startsWith(BACKGROUND_PREFIX))loadBackground(key);
             byte[] data=pixels.get(key);
             if(data!=null) {
                 int[] size=sizes.get(key);int width=size[0],height=size[1];
